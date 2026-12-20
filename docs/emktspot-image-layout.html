@@ -1,0 +1,862 @@
+<!doctype html>
+<html lang="th">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>ผังตำแหน่งรูปแต่ละ segment — EMKTSPOT</title>
+<style>
+:root{color-scheme:light}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#faf9f5;color:#141413}img{max-width:100%}
+</style>
+</head>
+<body>
+
+<title>ผังตำแหน่งรูปแต่ละ segment — EMKTSPOT</title>
+<style>
+	:root {
+		--paper:#FDFBFA; --surface:#FFFFFF; --ink:#1A1416; --muted:#6E6167;
+		--rule:#E8DFE1; --rule-soft:#F4EEEF; --accent:#D70326; --accent-soft:#FCEBEE;
+		--good:#1D7A4C; --warn:#A9600A;
+		--wf-bg:#F8F4F5; --slot-line:#C9B9BD; --slot-fill:#FFFFFF; --shadow:0 1px 2px rgba(26,20,22,.06);
+	}
+	@media (prefers-color-scheme: dark) {
+		:root { --paper:#151013; --surface:#1D1619; --ink:#F3ECEE; --muted:#A29197;
+			--rule:#332629; --rule-soft:#241C1F; --accent:#FF6076; --accent-soft:#351720;
+			--good:#5FCB94; --warn:#E0A64A;
+			--wf-bg:#191316; --slot-line:#4A383D; --slot-fill:#221A1D; --shadow:none; }
+	}
+	:root[data-theme="dark"] { --paper:#151013; --surface:#1D1619; --ink:#F3ECEE; --muted:#A29197;
+		--rule:#332629; --rule-soft:#241C1F; --accent:#FF6076; --accent-soft:#351720;
+		--good:#5FCB94; --warn:#E0A64A;
+		--wf-bg:#191316; --slot-line:#4A383D; --slot-fill:#221A1D; --shadow:none; }
+	:root[data-theme="light"] { --paper:#FDFBFA; --surface:#FFFFFF; --ink:#1A1416; --muted:#6E6167;
+		--rule:#E8DFE1; --rule-soft:#F4EEEF; --accent:#D70326; --accent-soft:#FCEBEE;
+		--good:#1D7A4C; --warn:#A9600A;
+		--wf-bg:#F8F4F5; --slot-line:#C9B9BD; --slot-fill:#FFFFFF; --shadow:0 1px 2px rgba(26,20,22,.06); }
+
+	* { box-sizing: border-box; }
+	body { margin:0; background:var(--paper); color:var(--ink); line-height:1.6;
+		font-family:-apple-system,BlinkMacSystemFont,"Sukhumvit Set","Noto Sans Thai","Helvetica Neue",Arial,sans-serif;
+		font-size:15px; -webkit-font-smoothing:antialiased; }
+	code { font-family:ui-monospace,SFMono-Regular,Menlo,monospace; font-size:.86em;
+		background:var(--rule-soft); padding:1px 5px; border-radius:4px; }
+	.wrap { max-width:1240px; margin:0 auto; padding:56px 28px 96px; display:flex; flex-direction:column; gap:48px; }
+
+	.eyebrow { font-size:11px; letter-spacing:.16em; text-transform:uppercase; color:var(--accent); font-weight:700; }
+	h1 { margin:0; font-size:clamp(28px,4.4vw,40px); line-height:1.18; letter-spacing:-.02em; text-wrap:balance; }
+	.masthead { display:flex; flex-direction:column; gap:14px; }
+	.lede { margin:0; max-width:66ch; color:var(--muted); }
+	.facts { display:flex; flex-wrap:wrap; gap:8px 26px; margin-top:6px; padding-top:14px;
+		border-top:1px solid var(--rule); font-size:13px; color:var(--muted); }
+	.facts b { color:var(--ink); font-variant-numeric:tabular-nums; font-weight:600; }
+
+	.legend { display:grid; grid-template-columns:repeat(auto-fit,minmax(250px,1fr)); gap:1px;
+		background:var(--rule); border:1px solid var(--rule); border-radius:10px; overflow:hidden; }
+	.legend > div { background:var(--surface); padding:16px 18px; }
+	.legend h3 { margin:0 0 5px; font-size:11.5px; letter-spacing:.09em; text-transform:uppercase; color:var(--accent); }
+	.legend p { margin:0; font-size:13.5px; color:var(--muted); line-height:1.55; }
+	.legend .keys { display:flex; flex-direction:column; gap:7px; margin-top:4px; }
+	.keyrow { display:flex; align-items:center; gap:9px; font-size:12.5px; color:var(--muted); }
+	.swatch { width:34px; height:20px; border-radius:3px; flex:0 0 auto; }
+	.swatch.plain { border:1px dashed var(--slot-line); background:var(--slot-fill); }
+	.swatch.accent { border:1px solid var(--accent); background:var(--accent-soft); }
+	.swatch.ghost { border:1px dashed var(--slot-line); background:var(--slot-fill); opacity:.4; }
+
+	section { display:flex; flex-direction:column; gap:18px; }
+	.sec-head h2 { margin:0; font-size:20px; letter-spacing:-.01em; display:flex; align-items:baseline; gap:12px; flex-wrap:wrap; }
+	.sec-head .count { font-size:11.5px; font-weight:500; color:var(--muted); letter-spacing:.04em; text-transform:uppercase; }
+
+	.grid { display:grid; grid-template-columns:repeat(auto-fill,minmax(380px,1fr)); gap:16px; align-items:start; }
+	.card { border:1px solid var(--rule); border-radius:12px; background:var(--surface);
+		box-shadow:var(--shadow); overflow:hidden; display:flex; flex-direction:column; }
+
+	/* ---------- wireframe ---------- */
+	.wf { margin:0; padding:14px 14px 10px; background:var(--wf-bg); border-bottom:1px solid var(--rule);
+		display:flex; flex-direction:column; gap:6px; }
+	.wf-row { display:flex; gap:6px; width:100%; align-items:stretch; }
+	.wf-col { display:flex; flex-direction:column; gap:6px; min-width:0; }
+	.slot { border:1px dashed var(--slot-line); background:var(--slot-fill); border-radius:3px;
+		display:flex; align-items:center; justify-content:center; min-width:0; overflow:hidden;
+		max-height:150px; }
+	.slot span { font-family:ui-monospace,SFMono-Regular,Menlo,monospace; font-size:9px; line-height:1.3;
+		color:var(--muted); text-align:center; padding:2px 3px; overflow:hidden; }
+	.slot.accent { border-style:solid; border-color:var(--accent); background:var(--accent-soft); }
+	.slot.accent span { color:var(--accent); }
+	.slot.ghost { opacity:.4; }
+	.slot.void { border:0; background:none; }
+	.wf figcaption { font-size:11px; color:var(--muted); text-align:center; line-height:1.4; padding-top:2px; }
+
+	.body { padding:14px 16px 16px; display:flex; flex-direction:column; gap:10px; }
+	.card-head { display:flex; flex-direction:column; gap:7px; }
+	.card-head h3 { margin:0; font-family:ui-monospace,SFMono-Regular,Menlo,monospace;
+		font-size:14px; font-weight:700; letter-spacing:-.01em; }
+	.badges { display:flex; flex-wrap:wrap; gap:5px; }
+	.badge { font-size:10.5px; padding:2px 8px; border-radius:999px; border:1px solid var(--rule);
+		color:var(--muted); background:var(--rule-soft); white-space:nowrap; }
+	.badge.home { border-color:var(--accent); color:var(--accent); background:var(--accent-soft); }
+
+	dl { margin:0; display:grid; grid-template-columns:auto 1fr; gap:6px 14px; align-items:baseline; }
+	dt { font-size:10.5px; letter-spacing:.05em; text-transform:uppercase; color:var(--muted); white-space:nowrap; }
+	dd { margin:0; font-size:13px; font-variant-numeric:tabular-nums; }
+	dd b { font-family:ui-monospace,SFMono-Regular,Menlo,monospace; font-size:12.5px; font-weight:700; }
+	.n { font-size:10.5px; color:var(--muted); }
+
+	.note { margin:0; font-size:12.5px; color:var(--muted); line-height:1.5;
+		border-top:1px solid var(--rule-soft); padding-top:9px; }
+	.note b { color:var(--ink); font-weight:600; }
+
+	.flag { display:inline-block; font-size:10px; letter-spacing:.03em; text-transform:uppercase;
+		font-weight:700; padding:1px 6px; border-radius:4px; margin-right:3px; }
+	.flag.free { background:var(--accent-soft); color:var(--accent); }
+	.flag.fixed { background:color-mix(in srgb,var(--good) 14%, transparent); color:var(--good); }
+	.flag.watch { background:color-mix(in srgb,var(--warn) 18%, transparent); color:var(--warn); }
+
+	.scroller { overflow-x:auto; border:1px solid var(--rule); border-radius:10px;
+		background:var(--surface); box-shadow:var(--shadow); }
+	table { width:100%; border-collapse:collapse; font-size:13.5px; min-width:780px; }
+	thead th { text-align:left; font-size:11px; letter-spacing:.07em; text-transform:uppercase;
+		color:var(--muted); font-weight:700; padding:12px 14px; background:var(--rule-soft);
+		border-bottom:1px solid var(--rule); white-space:nowrap; }
+	tbody td { padding:11px 14px; border-bottom:1px solid var(--rule-soft); vertical-align:top; }
+	tbody tr:last-child td { border-bottom:0; }
+	tbody td:first-child { font-family:ui-monospace,SFMono-Regular,Menlo,monospace; font-size:12.5px;
+		font-weight:700; white-space:nowrap; }
+	tbody td b { font-family:ui-monospace,SFMono-Regular,Menlo,monospace; }
+
+	.callout { border:1px solid var(--rule); border-left:3px solid var(--accent); border-radius:0 10px 10px 0;
+		background:var(--surface); padding:16px 20px; display:flex; flex-direction:column; gap:9px; }
+	.callout h3 { margin:0; font-size:14px; }
+	.callout ul { margin:0; padding-left:20px; display:flex; flex-direction:column; gap:8px; }
+	.callout li { font-size:13.5px; color:var(--muted); line-height:1.55; }
+	.callout li b { color:var(--ink); font-weight:600; }
+
+	footer { border-top:1px solid var(--rule); padding-top:18px; font-size:12.5px; color:var(--muted);
+		display:flex; flex-direction:column; gap:6px; }
+	@media (max-width:640px) { .wrap { padding:36px 16px 64px; gap:36px; } .grid { grid-template-columns:1fr; } }
+</style>
+
+<div class="wrap">
+	<header class="masthead">
+		<div class="eyebrow">Thailand Market · สเปกรูปภาพ CMS</div>
+		<h1>ผังตำแหน่งรูปแต่ละ segment ของ EMKTSPOT</h1>
+		<p class="lede">
+			แต่ละใบวาดผังว่า segment นั้นแบ่งเป็นกี่ช่อง วางตัวยังไง พร้อมขนาดกำกับในกรอบ
+			และบอกว่าไฟล์ที่ต้องอัปเป็นเท่าไหร่ ทั้งเดสก์ท็อป มือถือ และแอป
+		</p>
+		<div class="facts">
+			<span>ตาราง <b>emktspot_content</b></span>
+			<span>วัดไฟล์จริง <b>1,338</b> รูป</span>
+			<span><b>40</b> segment</span>
+			<span>ข้อมูล ณ <b>1 ก.ย. 2569</b></span>
+		</div>
+	</header>
+
+	<div class="legend">
+		<div>
+			<h3>วิธีอ่านผัง</h3>
+			<div class="keys">
+				<div class="keyrow"><span class="swatch plain"></span> ช่องวางรูป · สัดส่วนกรอบ = สัดส่วนจริงบนหน้าเว็บ</div>
+				<div class="keyrow"><span class="swatch accent"></span> ช่องหลักของ segment นั้น</div>
+				<div class="keyrow"><span class="swatch ghost"></span> ช่องที่โผล่ครึ่งเดียว = แถวนี้เลื่อนได้</div>
+			</div>
+		</div>
+		<div><h3>ขนาดในกรอบ</h3><p>ตัวเลขในกรอบคือขนาดกล่องที่เว็บเรนเดอร์จริง ส่วนบรรทัด “ไฟล์” ใต้ผังคือขนาดไฟล์ที่ต้องอัปโหลด</p></div>
+		<div><h3>ขนาดไฟล์</h3><p>อ่าน header ของไฟล์จริงบน CDN ตัวหนา = ขนาดที่พบมากสุด ตัวถัดมา = ขนาดอื่นที่ยังใช้อยู่ (ไม่ได้อ่านจากชื่อไฟล์)</p></div>
+		<div><h3>มือถือและแอป</h3><p>ใช้คอลัมน์ <code>IMAGE_M_TH</code> / <code>IMAGE_M_EN</code> ชุดเดียวกัน อัปที่เดียวได้ทั้งคู่ แอปรับเป็นสัดส่วนไม่ใช่พิกเซล</p></div>
+	</div>
+
+	<section>
+		<div class="sec-head"><h2>บล็อกเต็มความกว้าง <span class="count">9 segment</span></h2></div>
+		<div class="grid">
+			<article class="card">
+				<figure class="wf"><div class="wf-row"><div class="slot accent" style="flex:1 1 0;aspect-ratio:4.8;"><span>หน้าแรก 1920 × 400</span></div></div><div class="wf-row"><div class="slot " style="flex:1 1 0;aspect-ratio:4.27;"><span>แบรนด์ / custom 1280 × 300</span></div></div><figcaption>หน้าแรก 1 แถบเต็มกว้าง · แบรนด์/custom สูง 300 ตายตัว</figcaption></figure>
+				<div class="body">
+					<header class="card-head">
+						<h3>LH</h3>
+						<div class="badges"><span class="badge home">หน้าแรก</span><span class="badge brand">หน้าแบรนด์</span><span class="badge custom">custom page</span></div>
+					</header>
+					<dl>
+						<dt>ไฟล์ เดสก์ท็อป</dt><dd>หน้าแรก <b>1920 × 400</b><br>แบรนด์/custom <b>1280 × 300</b></dd>
+						<dt>ไฟล์ มือถือ / แอป</dt><dd>หน้าแรก <b>640 × 380</b><br>แบรนด์/custom <b>640 × 320</b></dd>
+						<dt>กล่องที่เรนเดอร์</dt><dd>แบรนด์/custom สูง <b>300</b> ตายตัว (cover)<br>มือถือสูง = 50% ของกว้างจอ</dd>
+					</dl>
+					<p class="note">แบนเนอร์ฮีโร่บนสุด เดสก์ท็อปกับมือถือคนละสัดส่วน <b>ต้องทำสองไฟล์เสมอ</b></p>
+				</div>
+			</article>
+			<article class="card">
+				<figure class="wf"><div class="wf-row"><div class="slot " style="flex:1 1 0;aspect-ratio:2.7;"><span>1280 × 474</span></div></div><figcaption>แถบเดียว สูง 474 ตายตัว</figcaption></figure>
+				<div class="body">
+					<header class="card-head">
+						<h3>LH2</h3>
+						<div class="badges"><span class="badge brand">หน้าแบรนด์</span><span class="badge custom">custom page</span></div>
+					</header>
+					<dl>
+						<dt>ไฟล์ เดสก์ท็อป</dt><dd>—</dd>
+						<dt>ไฟล์ มือถือ / แอป</dt><dd>—</dd>
+						<dt>กล่องที่เรนเดอร์</dt><dd><b>1280 × 474</b></dd>
+					</dl>
+					<p class="note">ฮีโร่เวอร์ชันสูง ใช้น้อย ความสูง 474px ตายตัว</p>
+				</div>
+			</article>
+			<article class="card">
+				<figure class="wf"><div class="wf-row"><div class="slot " style="flex:1 1 0;aspect-ratio:4.0;"><span>แบรนด์ 1200 × 300</span></div></div><div class="wf-row"><div class="slot " style="flex:1 1 0;aspect-ratio:17.7;"><span>custom 1274 × 72 (แถบหัวข้อ)</span></div></div><figcaption>ช่องเดียวเต็มความกว้าง 1280 · ความสูงตามไฟล์</figcaption></figure>
+				<div class="body">
+					<header class="card-head">
+						<h3>S_1</h3>
+						<div class="badges"><span class="badge brand">หน้าแบรนด์</span><span class="badge custom">custom page</span></div>
+					</header>
+					<dl>
+						<dt>ไฟล์ เดสก์ท็อป</dt><dd>แบรนด์ <b>1200 × 300</b><br>custom <b>1274 × 72</b></dd>
+						<dt>ไฟล์ มือถือ / แอป</dt><dd>แบรนด์ <b>1200 × 300</b><br>custom <b>800 × 72</b></dd>
+						<dt>กล่องที่เรนเดอร์</dt><dd>กว้าง <b>1280</b> · ไม่ล็อกความสูง</dd>
+					</dl>
+					<p class="note">หน้าแบรนด์ใช้เป็นแบนเนอร์ใหญ่ แต่ custom page ใช้เป็นแถบหัวข้อบาง — <b>คนละบทบาทคนละหน้า</b> พบไฟล์ยักษ์ 8000 × 2617 ควรย่อก่อนอัป</p>
+				</div>
+			</article>
+			<article class="card">
+				<figure class="wf"><div class="wf-row"><div class="slot " style="flex:1 1 0;aspect-ratio:4.06;"><span>2402 × 592</span></div></div><div class="wf-row"><div class="slot ghost" style="flex:1 1 0;aspect-ratio:4.06;"></div></div><figcaption>ช่องเดียวเต็มกว้าง · swiper ไม่ทำงาน สไลด์เรียงซ้อนลงมา</figcaption></figure>
+				<div class="body">
+					<header class="card-head">
+						<h3>H</h3>
+						<div class="badges"><span class="badge brand">หน้าแบรนด์</span><span class="badge custom">custom page</span></div>
+					</header>
+					<dl>
+						<dt>ไฟล์ เดสก์ท็อป</dt><dd><b>2402 × 592</b></dd>
+						<dt>ไฟล์ มือถือ / แอป</dt><dd><b>640 × 320</b></dd>
+						<dt>กล่องที่เรนเดอร์</dt><dd>กว้าง <b>1280</b> · ไม่ล็อกความสูง</dd>
+					</dl>
+					<p class="note">2402 × 592 คือ retina 2× ของ 1201 × 296 · <b>swiper ไม่ถูก init</b> สไลด์เรียงซ้อนลงมา</p>
+				</div>
+			</article>
+			<article class="card">
+				<figure class="wf"><div class="wf-row"><div class="slot " style="flex:1 1 0;aspect-ratio:4.06;"><span>2402 × 592 · 1230 × 190</span></div></div><div class="wf-row"><div class="slot ghost" style="flex:1 1 0;aspect-ratio:4.06;"></div></div><figcaption>ช่องเดียวเต็มกว้าง · swiper ไม่ทำงาน สไลด์เรียงซ้อนลงมา</figcaption></figure>
+				<div class="body">
+					<header class="card-head">
+						<h3>L</h3>
+						<div class="badges"><span class="badge brand">หน้าแบรนด์</span><span class="badge custom">custom page</span></div>
+					</header>
+					<dl>
+						<dt>ไฟล์ เดสก์ท็อป</dt><dd><b>2402 × 592</b><br>พบอีก 1230 × 190 · 1280 × 300</dd>
+						<dt>ไฟล์ มือถือ / แอป</dt><dd><b>640 × 320</b> · 320 × 120</dd>
+						<dt>กล่องที่เรนเดอร์</dt><dd>กว้าง <b>1280</b> · ไม่ล็อกความสูง</dd>
+					</dl>
+					<p class="note">เหมือน H · <b>swiper ไม่ถูก init เช่นกัน</b></p>
+				</div>
+			</article>
+			<article class="card">
+				<figure class="wf"><div class="wf-row"><div class="slot " style="flex:1 1 0;aspect-ratio:17.8;"><span>ไอคอนหัวข้อ 1921 × 301 (ขนาดจาก FIELD2)</span></div></div><div class="wf-row"><div class="slot " style="flex:1 1 0;aspect-ratio:0.45;"><span>การ์ด<br>220 × 492</span></div><div class="slot " style="flex:1 1 0;aspect-ratio:0.45;"></div><div class="slot " style="flex:1 1 0;aspect-ratio:0.45;"></div><div class="slot " style="flex:1 1 0;aspect-ratio:0.45;"></div><div class="slot " style="flex:1 1 0;aspect-ratio:0.45;"></div><div class="slot ghost" style="flex:0.3 1 0;aspect-ratio:0.45;"></div></div><figcaption>แถบหัวข้อ + แถวการ์ดสินค้า เลื่อนได้ 5.3 ใบ</figcaption></figure>
+				<div class="body">
+					<header class="card-head">
+						<h3>P</h3>
+						<div class="badges"><span class="badge brand">หน้าแบรนด์</span><span class="badge custom">custom page</span></div>
+					</header>
+					<dl>
+						<dt>ไฟล์ เดสก์ท็อป</dt><dd>แถบ/ไอคอนหัวข้อ <b>1921 × 301</b><br>แบรนด์ 1280 × 72 · 595 × 200</dd>
+						<dt>ไฟล์ มือถือ / แอป</dt><dd><b>640 × 242</b> · 640 × 72</dd>
+						<dt>กล่องที่เรนเดอร์</dt><dd>การ์ดสินค้า <b>220 × 492</b><br>กล่องรูปสูง 165 · มือถือ 2 ช่อง/แถว</dd>
+					</dl>
+					<p class="note">แถวสินค้า ไอคอนหัวข้อกำหนดขนาดเองจาก <code>FIELD2</code> ที่ยัดเป็น inline style</p>
+				</div>
+			</article>
+			<article class="card">
+				<figure class="wf"><div class="wf-row"><div class="slot " style="flex:1 1 0;aspect-ratio:18.5;"><span>1280 × 80</span></div></div><figcaption>แถบบางเต็มกว้าง สูง 69 (มือถือ 39)</figcaption></figure>
+				<div class="body">
+					<header class="card-head">
+						<h3>C</h3>
+						<div class="badges"><span class="badge brand">หน้าแบรนด์</span><span class="badge custom">custom page</span></div>
+					</header>
+					<dl>
+						<dt>ไฟล์ เดสก์ท็อป</dt><dd>custom <b>1280 × 80</b><br>แบรนด์ 1200 × 65</dd>
+						<dt>ไฟล์ มือถือ / แอป</dt><dd><b>640 × 135</b></dd>
+						<dt>กล่องที่เรนเดอร์</dt><dd>สูง <b>69</b> · มือถือสูง <b>39</b></dd>
+					</dl>
+					<p class="note">แถบนับถอยหลัง เป็น background ของแถบ ไม่ใช่ <code>&lt;img&gt;</code></p>
+				</div>
+			</article>
+			<article class="card">
+				<figure class="wf"><div class="wf-row"><div class="slot void" style="flex:1 1 0;"></div><div class="slot " style="flex:1 1 0;aspect-ratio:0.5;"><span>640 × 1280</span></div><div class="slot void" style="flex:1 1 0;"></div></div><figcaption>ภาพเดียวแนวตั้งเต็มหน้า</figcaption></figure>
+				<div class="body">
+					<header class="card-head">
+						<h3>PAGE</h3>
+						<div class="badges"><span class="badge custom">custom page</span></div>
+					</header>
+					<dl>
+						<dt>ไฟล์ เดสก์ท็อป</dt><dd><b>640 × 1280</b></dd>
+						<dt>ไฟล์ มือถือ / แอป</dt><dd><b>640 × 1280</b></dd>
+						<dt>กล่องที่เรนเดอร์</dt><dd>เต็มหน้า</dd>
+					</dl>
+					<p class="note">ภาพยาวแนวตั้ง 1:2 สำหรับ landing เต็มใบ มีเฉพาะ custom page</p>
+				</div>
+			</article>
+			<article class="card">
+				<figure class="wf"><div class="wf-row"><div class="wf-col" style="flex:1 1 0"><div class="slot " style="flex:1 1 0;aspect-ratio:1.38;"><span>ใหญ่ ≈ 762 × 554</span></div></div><div class="wf-col" style="flex:1 1 0"><div class="wf-row"><div class="slot " style="flex:1 1 0;aspect-ratio:0.92;"><span>≈ 250 × 272</span></div><div class="slot " style="flex:1 1 0;aspect-ratio:0.92;"></div></div><div class="wf-row"><div class="slot " style="flex:1 1 0;aspect-ratio:0.92;"></div><div class="slot " style="flex:1 1 0;aspect-ratio:0.92;"></div></div></div></div><figcaption>ซ้าย 1 ใหญ่ 60% · ขวา 4 เล็กกริด 2 × 2 · บล็อกสูง 554</figcaption></figure>
+				<div class="body">
+					<header class="card-head">
+						<h3>M5_1B4S / M5_4S1B</h3>
+						<div class="badges"><span class="badge brand">หน้าแบรนด์</span><span class="badge custom">custom page</span></div>
+					</header>
+					<dl>
+						<dt>ไฟล์ เดสก์ท็อป</dt><dd><b>1920 × 300</b></dd>
+						<dt>ไฟล์ มือถือ / แอป</dt><dd><b>640 × 320</b></dd>
+						<dt>กล่องที่เรนเดอร์</dt><dd>บล็อกสูง <b>554</b><br>ใหญ่ 60% ≈ 762 · เล็ก 4 ช่อง ≈ 250 × 272</dd>
+					</dl>
+					<p class="note">รูปใหญ่ควรเป็น 762 × 554 (1.38:1) รูปเล็ก 250 × 272</p>
+				</div>
+			</article>
+		</div>
+	</section>
+	<section>
+		<div class="sec-head"><h2>หน้าแรก — กลุ่ม MALL <span class="count">10 segment</span></h2></div>
+		<div class="grid">
+			<article class="card">
+				<figure class="wf"><div class="wf-row"><div class="wf-col" style="flex:1 1 0"><div class="slot accent" style="flex:1 1 0;aspect-ratio:1.32;"><span>632 × 478<br>ไฟล์ 800 × 600</span></div></div><div class="wf-col" style="flex:1 1 0"><div class="wf-row"><div class="slot " style="flex:1 1 0;aspect-ratio:1.345;"><span>308 × 229</span></div><div class="slot " style="flex:1 1 0;aspect-ratio:1.345;"><span>308 × 229</span></div></div><div class="wf-row"><div class="slot " style="flex:1 1 0;aspect-ratio:1.345;"></div><div class="slot " style="flex:1 1 0;aspect-ratio:1.345;"></div></div></div></div><figcaption>ซ้าย 1 ใหญ่ 632 × 478 · ขวา 4 เล็ก 308 × 229</figcaption></figure>
+				<div class="body">
+					<header class="card-head">
+						<h3>MALL-MAIN-BANNER</h3>
+						<div class="badges"><span class="badge home">หน้าแรก</span></div>
+					</header>
+					<dl>
+						<dt>ไฟล์ เดสก์ท็อป</dt><dd><b>800 × 600</b> <span class='n'>55 ไฟล์</span></dd>
+						<dt>ไฟล์ มือถือ / แอป</dt><dd><b>800 × 600</b></dd>
+						<dt>กล่องที่เรนเดอร์</dt><dd>ใหญ่ <b>632 × 478</b><br>เล็ก <b>308 × 229</b> (4 ช่อง)</dd>
+					</dl>
+					<p class="note"><code>object-fit: cover</code> กล่องสัดส่วน 1.32/1.34 ใกล้ 4:3 ใช้ไฟล์เดียวได้ทั้งสองตำแหน่ง</p>
+				</div>
+			</article>
+			<article class="card">
+				<figure class="wf"><div class="wf-row"><div class="slot " style="flex:1 1 0;aspect-ratio:3.7;"><span>แถบหัวข้อ 297 × 80</span></div></div><div class="wf-row"><div class="slot " style="flex:1 1 0;aspect-ratio:1.33;"><span>800 × 600</span></div><div class="slot " style="flex:1 1 0;aspect-ratio:1.33;"><span>800 × 600</span></div><div class="slot " style="flex:1 1 0;aspect-ratio:1.33;"><span>800 × 600</span></div><div class="slot ghost" style="flex:0.25 1 0;aspect-ratio:1.33;"></div></div><figcaption>แถบหัวข้อ + สไลด์ 3 ช่อง ช่องละ ≈ 416 กว้าง</figcaption></figure>
+				<div class="body">
+					<header class="card-head">
+						<h3>MALL-3BANNER</h3>
+						<div class="badges"><span class="badge home">หน้าแรก</span></div>
+					</header>
+					<dl>
+						<dt>ไฟล์ เดสก์ท็อป</dt><dd><b>800 × 600</b> <span class='n'>17 ไฟล์</span><br>แถบหัวข้อ 297 × 80</dd>
+						<dt>ไฟล์ มือถือ / แอป</dt><dd><b>800 × 600</b></dd>
+						<dt>กล่องที่เรนเดอร์</dt><dd>สไลด์กว้าง ≈ <b>416</b> · ไม่มี CSS คุมขนาด</dd>
+					</dl>
+					<p class="note"><span class='flag watch'>เสี่ยง</span> รูปเดียวในหน้าแรกที่ความสูงขึ้นกับสัดส่วนไฟล์ล้วน ๆ อัปผิดสัดส่วนแล้วหน้าเพี้ยนทันที</p>
+				</div>
+			</article>
+			<article class="card">
+				<figure class="wf"><div class="wf-row"><div class="slot " style="flex:1 1 0;aspect-ratio:16;"><span>แถบหัว 1280 × 80 · มือถือ 640 × 135</span></div></div><div class="wf-row"><div class="wf-col" style="flex:722 1 0"><div class="wf-row"><div class="slot " style="flex:1 1 0;aspect-ratio:0.61;"><span>สินค้า</span></div><div class="slot " style="flex:1 1 0;aspect-ratio:0.61;"><span>สินค้า</span></div><div class="slot " style="flex:1 1 0;aspect-ratio:0.61;"><span>สินค้า</span></div></div></div><div class="wf-col" style="flex:542 1 0"><div class="slot accent" style="flex:1 1 0;aspect-ratio:1.33;"><span>แบนเนอร์ 542 × 407<br>ไฟล์ 800 × 600</span></div></div></div><figcaption>แถบหัวข้อ + สไลด์สินค้า 3 ใบ + แบนเนอร์ขวา 542 × 407</figcaption></figure>
+				<div class="body">
+					<header class="card-head">
+						<h3>MALL-CAMPAIGN</h3>
+						<div class="badges"><span class="badge home">หน้าแรก</span></div>
+					</header>
+					<dl>
+						<dt>ไฟล์ เดสก์ท็อป</dt><dd>แถบหัว <b>1280 × 80</b><br>การ์ดแคมเปญ <b>800 × 600</b></dd>
+						<dt>ไฟล์ มือถือ / แอป</dt><dd>แถบหัว <b>640 × 135</b><br>การ์ดแคมเปญ <b>800 × 600</b></dd>
+						<dt>กล่องที่เรนเดอร์</dt><dd>แบนเนอร์ <b>542 × 407</b><br>สไลด์สินค้า ≈ 232</dd>
+					</dl>
+					<p class="note">แถบหัวมือถือคนละสัดส่วนกับเดสก์ท็อป (16:1 → 4.7:1) ต้องทำสองไฟล์</p>
+				</div>
+			</article>
+			<article class="card">
+				<figure class="wf"><div class="wf-row"><div class="slot " style="flex:1 1 0;aspect-ratio:3.6;"><span>แถบหัวข้อ 288 × 80</span></div></div><div class="wf-row"><div class="slot " style="flex:1 1 0;aspect-ratio:1.52;"><span>155<br>× 102</span></div><div class="slot " style="flex:1 1 0;aspect-ratio:1.52;"></div><div class="slot " style="flex:1 1 0;aspect-ratio:1.52;"></div><div class="slot " style="flex:1 1 0;aspect-ratio:1.52;"></div><div class="slot " style="flex:1 1 0;aspect-ratio:1.52;"></div><div class="slot " style="flex:1 1 0;aspect-ratio:1.52;"></div><div class="slot " style="flex:1 1 0;aspect-ratio:1.52;"></div><div class="slot ghost" style="flex:0.5 1 0;aspect-ratio:1.52;"></div></div><div class="wf-row"><div class="slot " style="flex:1 1 0;aspect-ratio:1.52;"></div><div class="slot " style="flex:1 1 0;aspect-ratio:1.52;"></div><div class="slot " style="flex:1 1 0;aspect-ratio:1.52;"></div><div class="slot " style="flex:1 1 0;aspect-ratio:1.52;"></div><div class="slot " style="flex:1 1 0;aspect-ratio:1.52;"></div><div class="slot " style="flex:1 1 0;aspect-ratio:1.52;"></div><div class="slot " style="flex:1 1 0;aspect-ratio:1.52;"></div><div class="slot ghost" style="flex:0.5 1 0;aspect-ratio:1.52;"></div></div><figcaption>กริด 2 แถว เลื่อนได้ 7.5 ช่อง · ช่อง 155 × 102</figcaption></figure>
+				<div class="body">
+					<header class="card-head">
+						<h3>MALL-TOP-BRAND</h3>
+						<div class="badges"><span class="badge home">หน้าแรก</span></div>
+					</header>
+					<dl>
+						<dt>ไฟล์ เดสก์ท็อป</dt><dd><b>290 × 200</b> <span class='n'>45 ไฟล์</span><br>แถบหัว 288 × 80</dd>
+						<dt>ไฟล์ มือถือ / แอป</dt><dd><b>290 × 200</b></dd>
+						<dt>กล่องที่เรนเดอร์</dt><dd><b>155 × 102</b><br>มือถือ <b>107 × 71</b></dd>
+					</dl>
+					<p class="note"><span class='flag watch'>มือถือยืดรูป</span> เดสก์ท็อป <code>contain</code> แต่มือถือ <code>fill</code></p>
+				</div>
+			</article>
+			<article class="card">
+				<figure class="wf"><div class="wf-row"><div class="slot " style="flex:1 1 0;aspect-ratio:0.88;"><span>133 × 152</span></div><div class="slot " style="flex:1 1 0;aspect-ratio:1.13;"><span>172 × 152</span></div><div class="slot " style="flex:1 1 0;aspect-ratio:1.22;"><span>144 × 118</span></div></div><figcaption>3 ช่องเท่ากัน ช่องละ 33.33% · ความสูงมาจาก FIELD1</figcaption></figure>
+				<div class="body">
+					<header class="card-head">
+						<h3>MALL-KEYOFFERING</h3>
+						<div class="badges"><span class="badge home">หน้าแรก</span></div>
+					</header>
+					<dl>
+						<dt>ไฟล์ เดสก์ท็อป</dt><dd><b>133 × 152</b> · 172 × 152 · 144 × 118</dd>
+						<dt>ไฟล์ มือถือ / แอป</dt><dd>เหมือนเดสก์ท็อป</dd>
+						<dt>กล่องที่เรนเดอร์</dt><dd>ช่องละ 33.33% · ไม่ล็อกรูป</dd>
+					</dl>
+					<p class="note"><span class='flag free'>ขนาดมาจาก DB</span> ความสูงมาจาก <code>FIELD1</code> ที่ยัดเป็น inline style</p>
+				</div>
+			</article>
+			<article class="card">
+				<figure class="wf"><div class="wf-row"><div class="slot " style="flex:1 1 0;aspect-ratio:8.3;"><span>แถบหัวข้อ 759 × 91</span></div></div><div class="wf-row"><div class="slot " style="flex:1 1 0;aspect-ratio:0.69;"><span>การ์ดร้าน<br>สูง 314</span></div><div class="slot " style="flex:1 1 0;aspect-ratio:0.69;"></div><div class="slot " style="flex:1 1 0;aspect-ratio:0.69;"></div><div class="slot " style="flex:1 1 0;aspect-ratio:0.69;"></div><div class="slot " style="flex:1 1 0;aspect-ratio:0.69;"></div><div class="slot " style="flex:1 1 0;aspect-ratio:0.48;"><span>ดูทั้งหมด<br>150 × 314</span></div></div><figcaption>แถบหัวข้อ + การ์ดร้าน เลื่อนได้ 5.5 ใบ + ปุ่มดูทั้งหมด 150 × 314</figcaption></figure>
+				<div class="body">
+					<header class="card-head">
+						<h3>MALL-SHOP</h3>
+						<div class="badges"><span class="badge home">หน้าแรก</span></div>
+					</header>
+					<dl>
+						<dt>ไฟล์ เดสก์ท็อป</dt><dd>แถบหัว <b>759 × 91</b></dd>
+						<dt>ไฟล์ มือถือ / แอป</dt><dd><b>759 × 91</b></dd>
+						<dt>กล่องที่เรนเดอร์</dt><dd>การ์ดสูง <b>314</b> · มือถือ <b>271</b></dd>
+					</dl>
+					<p class="note">โลโก้ร้านเป็น background ใช้ <code>contain</code></p>
+				</div>
+			</article>
+			<article class="card">
+				<figure class="wf"><div class="wf-row"><div class="slot " style="flex:1 1 0;aspect-ratio:5.0;"><span>แถบหัวข้อ 401 × 80</span></div></div><div class="wf-row"><div class="slot " style="flex:1 1 0;aspect-ratio:0.85;"><span>โลโก้ 50 × 50<br>สินค้า 180 × 180</span></div><div class="slot " style="flex:1 1 0;aspect-ratio:0.85;"></div><div class="slot " style="flex:1 1 0;aspect-ratio:0.85;"></div><div class="slot " style="flex:1 1 0;aspect-ratio:0.85;"></div><div class="slot " style="flex:1 1 0;aspect-ratio:0.85;"></div><div class="slot ghost" style="flex:0.24 1 0;aspect-ratio:0.85;"></div></div><figcaption>แถบหัวข้อ + การ์ดร้าน 5.24 ใบ · ในการ์ดมีโลโก้ 50 × 50 และรูปสินค้า 180 × 180</figcaption></figure>
+				<div class="body">
+					<header class="card-head">
+						<h3>MALL-FAVORITESELLERS</h3>
+						<div class="badges"><span class="badge home">หน้าแรก</span></div>
+					</header>
+					<dl>
+						<dt>ไฟล์ เดสก์ท็อป</dt><dd>แถบหัว <b>401 × 80</b></dd>
+						<dt>ไฟล์ มือถือ / แอป</dt><dd><b>401 × 80</b></dd>
+						<dt>กล่องที่เรนเดอร์</dt><dd>โลโก้ร้าน <b>50 × 50</b><br>รูปสินค้า <b>180 × 180</b></dd>
+					</dl>
+					<p class="note">มือถือ: โลโก้ 100 × 100 (สไลด์ย่อย 75 × 75) · รูปสินค้า 130 × 130</p>
+				</div>
+			</article>
+			<article class="card">
+				<figure class="wf"><div class="wf-row"><div class="slot " style="flex:1 1 0;aspect-ratio:7.7;"><span>แถบหัวข้อ 617 × 80</span></div></div><div class="wf-row"><div class="slot " style="flex:1 1 0;aspect-ratio:0.61;"><span>การ์ด 230 × 376<br>รูป 210 × 210</span></div><div class="slot " style="flex:1 1 0;aspect-ratio:0.61;"></div><div class="slot " style="flex:1 1 0;aspect-ratio:0.61;"></div><div class="slot " style="flex:1 1 0;aspect-ratio:0.61;"></div><div class="slot " style="flex:1 1 0;aspect-ratio:0.61;"></div><div class="slot ghost" style="flex:0.2 1 0;aspect-ratio:0.61;"></div></div><figcaption>แถบหัวข้อ + การ์ด size-s เลื่อนได้ 5.2 ใบ</figcaption></figure>
+				<div class="body">
+					<header class="card-head">
+						<h3>MALL-FLASHSALE</h3>
+						<div class="badges"><span class="badge home">หน้าแรก</span></div>
+					</header>
+					<dl>
+						<dt>ไฟล์ เดสก์ท็อป</dt><dd>แถบหัว <b>617 × 80</b></dd>
+						<dt>ไฟล์ มือถือ / แอป</dt><dd><b>617 × 80</b></dd>
+						<dt>กล่องที่เรนเดอร์</dt><dd>การ์ด size-s → รูป <b>210 × 210</b></dd>
+					</dl>
+					<p class="note">รูปสินค้ามาจากระบบสินค้า ไม่ใช่ EMKTSPOT</p>
+				</div>
+			</article>
+			<article class="card">
+				<figure class="wf"><div class="wf-row"><div class="slot " style="flex:1 1 0;aspect-ratio:6.8;"><span>แถบหัวข้อ 572 × 84</span></div></div><div class="wf-row"><div class="slot " style="flex:1 1 0;aspect-ratio:6;"><span>แท็บ</span></div><div class="slot " style="flex:1 1 0;aspect-ratio:6;"></div><div class="slot " style="flex:1 1 0;aspect-ratio:6;"></div><div class="slot void" style="flex:3 1 0;"></div></div><div class="wf-row"><div class="slot " style="flex:1 1 0;aspect-ratio:0.4;"><span>การ์ด 244 × 615<br>รูป 224 × 224</span></div><div class="slot " style="flex:1 1 0;aspect-ratio:0.4;"></div><div class="slot " style="flex:1 1 0;aspect-ratio:0.4;"></div><div class="slot " style="flex:1 1 0;aspect-ratio:0.4;"></div><div class="slot " style="flex:1 1 0;aspect-ratio:0.4;"></div></div><figcaption>แถบหัวข้อ + แท็บ + กริดการ์ด size-l สูงสุด 20 ใบ</figcaption></figure>
+				<div class="body">
+					<header class="card-head">
+						<h3>MALL-TAB</h3>
+						<div class="badges"><span class="badge home">หน้าแรก</span></div>
+					</header>
+					<dl>
+						<dt>ไฟล์ เดสก์ท็อป</dt><dd>แถบหัว <b>572 × 84</b></dd>
+						<dt>ไฟล์ มือถือ / แอป</dt><dd><b>572 × 84</b></dd>
+						<dt>กล่องที่เรนเดอร์</dt><dd>การ์ด size-l → รูป <b>224 × 224</b></dd>
+					</dl>
+					<p class="note">แสดงสูงสุด 20 รายการต่อแท็บ</p>
+				</div>
+			</article>
+			<article class="card">
+				<figure class="wf"><div class="wf-row"><div class="slot " style="flex:1 1 0;aspect-ratio:5.75;"><span>แถบหัวข้อ 368 × 64</span></div></div><div class="wf-row"><div class="slot " style="flex:1 1 0;aspect-ratio:0.45;"><span>การ์ด 230 × 516<br>รูป 210 × 210</span></div><div class="slot " style="flex:1 1 0;aspect-ratio:0.45;"></div><div class="slot " style="flex:1 1 0;aspect-ratio:0.45;"></div><div class="slot " style="flex:1 1 0;aspect-ratio:0.45;"></div><div class="slot " style="flex:1 1 0;aspect-ratio:0.45;"></div><div class="slot ghost" style="flex:0.3 1 0;aspect-ratio:0.45;"></div></div><figcaption>แถบหัวข้อ + การ์ด size-m เลื่อนได้ 5.3 ใบ</figcaption></figure>
+				<div class="body">
+					<header class="card-head">
+						<h3>MALL-TAB-SLIDE</h3>
+						<div class="badges"><span class="badge home">หน้าแรก</span></div>
+					</header>
+					<dl>
+						<dt>ไฟล์ เดสก์ท็อป</dt><dd>แถบหัว <b>368 × 64</b></dd>
+						<dt>ไฟล์ มือถือ / แอป</dt><dd><b>368 × 64</b></dd>
+						<dt>กล่องที่เรนเดอร์</dt><dd>การ์ด size-m → รูป <b>210 × 210</b></dd>
+					</dl>
+					<p class="note">สไลด์กว้าง ≈ 229 แต่การ์ด 230 — ล้นเล็กน้อย</p>
+				</div>
+			</article>
+		</div>
+	</section>
+	<section>
+		<div class="sec-head"><h2>กริดหลายช่อง <span class="count">14 segment</span></h2></div>
+		<div class="grid">
+			<article class="card">
+				<figure class="wf"><div class="wf-row"><div class="slot " style="flex:1 1 0;aspect-ratio:2.98;"><span>595 × 200</span></div><div class="slot " style="flex:1 1 0;aspect-ratio:2.98;"><span>595 × 200</span></div></div><figcaption>2 ช่องเท่ากัน · ช่องกว้าง ≈ 635 · ความสูงตามสัดส่วนไฟล์</figcaption></figure>
+				<div class="body">
+					<header class="card-head">
+						<h3>S_2</h3>
+						<div class="badges"><span class="badge brand">หน้าแบรนด์</span><span class="badge custom">custom page</span></div>
+					</header>
+					<dl>
+						<dt>ไฟล์ เดสก์ท็อป</dt><dd><b>595 × 200</b></dd>
+						<dt>ไฟล์ มือถือ / แอป</dt><dd>แบรนด์ <b>320 × 160</b><br>custom <b>640 × 360</b></dd>
+						<dt>กล่องที่เรนเดอร์</dt><dd>ช่องกว้าง <b>635</b> · ไม่ล็อกความสูง</dd>
+					</dl>
+					<p class="note">custom page ใช้มือถือ 16:9 ต่างจากแบรนด์ที่ใช้ 2:1</p>
+				</div>
+			</article>
+			<article class="card">
+				<figure class="wf"><div class="wf-row"><div class="slot " style="flex:1 1 0;aspect-ratio:1.95;"><span>390 × 200</span></div><div class="slot " style="flex:1 1 0;aspect-ratio:1.95;"><span>390 × 200</span></div><div class="slot " style="flex:1 1 0;aspect-ratio:1.95;"><span>390 × 200</span></div></div><figcaption>3 ช่องเท่ากัน · ช่องกว้าง ≈ 420 · ความสูงตามสัดส่วนไฟล์</figcaption></figure>
+				<div class="body">
+					<header class="card-head">
+						<h3>S_3</h3>
+						<div class="badges"><span class="badge brand">หน้าแบรนด์</span><span class="badge custom">custom page</span></div>
+					</header>
+					<dl>
+						<dt>ไฟล์ เดสก์ท็อป</dt><dd>custom <b>390 × 200</b> <span class='n'>18 ไฟล์</span><br>แบรนด์ 1626 × 834 · 1000 × 1000</dd>
+						<dt>ไฟล์ มือถือ / แอป</dt><dd><b>240 × 160</b></dd>
+						<dt>กล่องที่เรนเดอร์</dt><dd>ช่องกว้าง <b>420</b> · ไม่ล็อกความสูง</dd>
+					</dl>
+					<p class="note"><span class='flag fixed'>ยึด custom</span> custom page นิ่งมาก หน้าแบรนด์ใช้ปนกันหลายสเปก ควรยึด 390 × 200</p>
+				</div>
+			</article>
+			<article class="card">
+				<figure class="wf"><div class="wf-row"><div class="slot " style="flex:1 1 0;aspect-ratio:1.45;"><span>290 × 200</span></div><div class="slot " style="flex:1 1 0;aspect-ratio:1.45;"><span>290 × 200</span></div><div class="slot " style="flex:1 1 0;aspect-ratio:1.45;"><span>290 × 200</span></div><div class="slot " style="flex:1 1 0;aspect-ratio:1.45;"><span>290 × 200</span></div></div><figcaption>4 ช่องเท่ากัน · ช่องกว้าง ≈ 312 · ความสูงตามสัดส่วนไฟล์</figcaption></figure>
+				<div class="body">
+					<header class="card-head">
+						<h3>S_4</h3>
+						<div class="badges"><span class="badge brand">หน้าแบรนด์</span><span class="badge custom">custom page</span></div>
+					</header>
+					<dl>
+						<dt>ไฟล์ เดสก์ท็อป</dt><dd>custom <b>290 × 200</b><br>แบรนด์ <b>800 × 600</b></dd>
+						<dt>ไฟล์ มือถือ / แอป</dt><dd><b>160 × 160</b> · 800 × 600</dd>
+						<dt>กล่องที่เรนเดอร์</dt><dd>ช่องกว้าง <b>312</b> · ไม่ล็อกความสูง</dd>
+					</dl>
+					<p class="note">สองหน้าใช้คนละสเปก ควรเลือกอย่างเดียว</p>
+				</div>
+			</article>
+			<article class="card">
+				<figure class="wf"><div class="wf-row"><div class="slot " style="flex:1 1 0;aspect-ratio:1.45;"><span>290 × 200</span></div><div class="slot " style="flex:1 1 0;aspect-ratio:1.45;"></div><div class="slot " style="flex:1 1 0;aspect-ratio:1.45;"></div><div class="slot " style="flex:1 1 0;aspect-ratio:1.45;"></div><div class="slot " style="flex:1 1 0;aspect-ratio:1.45;"></div></div><figcaption>5 ช่องเท่ากัน · ช่องกว้าง ≈ 248 · ความสูงตามสัดส่วนไฟล์</figcaption></figure>
+				<div class="body">
+					<header class="card-head">
+						<h3>S_5</h3>
+						<div class="badges"><span class="badge brand">หน้าแบรนด์</span><span class="badge custom">custom page</span></div>
+					</header>
+					<dl>
+						<dt>ไฟล์ เดสก์ท็อป</dt><dd><b>290 × 200</b></dd>
+						<dt>ไฟล์ มือถือ / แอป</dt><dd>แบรนด์ <b>120 × 120</b><br>custom <b>290 × 200</b></dd>
+						<dt>กล่องที่เรนเดอร์</dt><dd>ช่องกว้าง <b>248</b> · ไม่ล็อกความสูง</dd>
+					</dl>
+					<p class="note">—</p>
+				</div>
+			</article>
+			<article class="card">
+				<figure class="wf"><div class="wf-row"><div class="slot " style="flex:1 1 0;aspect-ratio:1.0;"><span>200 × 200</span></div><div class="slot " style="flex:1 1 0;aspect-ratio:1.0;"></div><div class="slot " style="flex:1 1 0;aspect-ratio:1.0;"></div><div class="slot " style="flex:1 1 0;aspect-ratio:1.0;"></div><div class="slot " style="flex:1 1 0;aspect-ratio:1.0;"></div><div class="slot " style="flex:1 1 0;aspect-ratio:1.0;"></div></div><figcaption>6 ช่องเท่ากัน · ช่องกว้าง ≈ 205 · ความสูงตามสัดส่วนไฟล์</figcaption></figure>
+				<div class="body">
+					<header class="card-head">
+						<h3>S_6</h3>
+						<div class="badges"><span class="badge brand">หน้าแบรนด์</span><span class="badge custom">custom page</span></div>
+					</header>
+					<dl>
+						<dt>ไฟล์ เดสก์ท็อป</dt><dd><b>200 × 200</b> · 290 × 200</dd>
+						<dt>ไฟล์ มือถือ / แอป</dt><dd><b>200 × 200</b> · 120 × 120</dd>
+						<dt>กล่องที่เรนเดอร์</dt><dd>ช่องกว้าง <b>205</b> · ไม่ล็อกความสูง</dd>
+					</dl>
+					<p class="note">การ์ดจัตุรัส</p>
+				</div>
+			</article>
+			<article class="card">
+				<figure class="wf"><div class="wf-row"><div class="slot " style="flex:1 1 0;aspect-ratio:1.45;"><span>290 × 200</span></div><div class="slot " style="flex:1 1 0;aspect-ratio:1.45;"></div><div class="slot " style="flex:1 1 0;aspect-ratio:1.45;"></div><div class="slot " style="flex:1 1 0;aspect-ratio:1.45;"></div><div class="slot " style="flex:1 1 0;aspect-ratio:1.45;"></div><div class="slot " style="flex:1 1 0;aspect-ratio:1.45;"></div><div class="slot " style="flex:1 1 0;aspect-ratio:1.45;"></div></div><figcaption>7 ช่องเท่ากัน · ช่องกว้าง ≈ 174 · ความสูงตามสัดส่วนไฟล์</figcaption></figure>
+				<div class="body">
+					<header class="card-head">
+						<h3>S_7</h3>
+						<div class="badges"><span class="badge brand">หน้าแบรนด์</span><span class="badge custom">custom page</span></div>
+					</header>
+					<dl>
+						<dt>ไฟล์ เดสก์ท็อป</dt><dd><b>290 × 200</b> · 200 × 200</dd>
+						<dt>ไฟล์ มือถือ / แอป</dt><dd><b>290 × 200</b> · 118 × 86</dd>
+						<dt>กล่องที่เรนเดอร์</dt><dd>ช่องกว้าง <b>174</b> · ไม่ล็อกความสูง</dd>
+					</dl>
+					<p class="note">—</p>
+				</div>
+			</article>
+			<article class="card">
+				<figure class="wf"><div class="wf-row"><div class="slot " style="flex:1 1 0;aspect-ratio:1.45;"><span>290 × 200</span></div><div class="slot " style="flex:1 1 0;aspect-ratio:1.45;"></div><div class="slot " style="flex:1 1 0;aspect-ratio:1.45;"></div><div class="slot " style="flex:1 1 0;aspect-ratio:1.45;"></div><div class="slot " style="flex:1 1 0;aspect-ratio:1.45;"></div><div class="slot " style="flex:1 1 0;aspect-ratio:1.45;"></div><div class="slot " style="flex:1 1 0;aspect-ratio:1.45;"></div><div class="slot " style="flex:1 1 0;aspect-ratio:1.45;"></div></div><figcaption>8 ช่องเท่ากัน · ช่องกว้าง ≈ 151 · ความสูงตามสัดส่วนไฟล์</figcaption></figure>
+				<div class="body">
+					<header class="card-head">
+						<h3>S_8C</h3>
+						<div class="badges"><span class="badge brand">หน้าแบรนด์</span><span class="badge custom">custom page</span></div>
+					</header>
+					<dl>
+						<dt>ไฟล์ เดสก์ท็อป</dt><dd><b>290 × 200</b> · 228 × 140</dd>
+						<dt>ไฟล์ มือถือ / แอป</dt><dd><b>120 × 120</b> · 228 × 140</dd>
+						<dt>กล่องที่เรนเดอร์</dt><dd>ช่องกว้าง <b>151</b> · ไม่ล็อกความสูง</dd>
+					</dl>
+					<p class="note">ช่องแคบที่สุดในกลุ่ม S_*</p>
+				</div>
+			</article>
+			<article class="card">
+				<figure class="wf"><div class="wf-row"><div class="slot " style="flex:1 1 0;aspect-ratio:1.47;"><span>587 × 400</span></div><div class="slot " style="flex:1 1 0;aspect-ratio:1.47;"></div><div class="slot " style="flex:1 1 0;aspect-ratio:1.47;"></div><div class="slot " style="flex:1 1 0;aspect-ratio:1.47;"></div><div class="slot " style="flex:1 1 0;aspect-ratio:1.47;"></div></div><figcaption>ช่องเท่าเดิม แต่ใช้ไฟล์ใหญ่ขึ้น (S_5L = 5 ช่อง · S_7L = 7 ช่อง)</figcaption></figure>
+				<div class="body">
+					<header class="card-head">
+						<h3>S_5L / S_7L</h3>
+						<div class="badges"><span class="badge brand">หน้าแบรนด์</span><span class="badge custom">custom page</span></div>
+					</header>
+					<dl>
+						<dt>ไฟล์ เดสก์ท็อป</dt><dd><b>587 × 400</b></dd>
+						<dt>ไฟล์ มือถือ / แอป</dt><dd><b>587 × 400</b> · S_7L ใช้ 120 × 120</dd>
+						<dt>กล่องที่เรนเดอร์</dt><dd>ตามช่องของ S_5 / S_7</dd>
+					</dl>
+					<p class="note">เวอร์ชันรูปใหญ่ · <b>สเปกนิ่งที่สุดในกลุ่ม S_*</b></p>
+				</div>
+			</article>
+			<article class="card">
+				<figure class="wf"><div class="wf-row"><div class="slot " style="flex:1 1 0;aspect-ratio:3.2;"><span>M_2 · 640 × 200</span></div><div class="slot " style="flex:1 1 0;aspect-ratio:3.2;"><span>640 × 200</span></div></div><div class="wf-row"><div class="slot " style="flex:1 1 0;aspect-ratio:2.13;"><span>M_3 · 427 × 200</span></div><div class="slot " style="flex:1 1 0;aspect-ratio:2.13;"></div><div class="slot " style="flex:1 1 0;aspect-ratio:2.13;"></div></div><div class="wf-row"><div class="slot " style="flex:1 1 0;aspect-ratio:1.6;"><span>M_4 · 320 × 200</span></div><div class="slot " style="flex:1 1 0;aspect-ratio:1.6;"></div><div class="slot " style="flex:1 1 0;aspect-ratio:1.6;"></div><div class="slot " style="flex:1 1 0;aspect-ratio:1.6;"></div></div><figcaption>แถวเดียว ช่องเท่ากัน สูง 200 ตายตัว</figcaption></figure>
+				<div class="body">
+					<header class="card-head">
+						<h3>M_2 / M_3 / M_4</h3>
+						<div class="badges"><span class="badge brand">หน้าแบรนด์</span><span class="badge custom">custom page</span></div>
+					</header>
+					<dl>
+						<dt>ไฟล์ เดสก์ท็อป</dt><dd>ตามช่อง</dd>
+						<dt>ไฟล์ มือถือ / แอป</dt><dd>มือถือซ้อนกันเต็มกว้าง</dd>
+						<dt>กล่องที่เรนเดอร์</dt><dd>สูง <b>200</b> ตายตัว<br>กว้าง <b>640 / 427 / 320</b></dd>
+					</dl>
+					<p class="note"><span class='flag fixed'>สูง 200px</span> รูปถูกบังคับ <code>width:100%;height:100%</code> — อัปให้ตรงสัดส่วน 3.2:1 / 2.1:1 / 1.6:1</p>
+				</div>
+			</article>
+			<article class="card">
+				<figure class="wf"><div class="wf-row"><div class="slot " style="flex:70 1 0;aspect-ratio:2.95;"><span>70% ≈ 886 × 300</span></div><div class="slot " style="flex:30 1 0;aspect-ratio:1.28;"><span>30% ≈ 384 × 300</span></div></div><div class="wf-row"><div class="slot " style="flex:50 1 0;aspect-ratio:2.12;"><span>50% ≈ 635 × 300</span></div><div class="slot " style="flex:50 1 0;aspect-ratio:2.12;"><span>50%</span></div></div><figcaption>สองช่องไม่เท่ากัน สูง 300 ตายตัว</figcaption></figure>
+				<div class="body">
+					<header class="card-head">
+						<h3>M2_7030 / M2_3070 / M2_5050</h3>
+						<div class="badges"><span class="badge brand">หน้าแบรนด์</span><span class="badge custom">custom page</span></div>
+					</header>
+					<dl>
+						<dt>ไฟล์ เดสก์ท็อป</dt><dd>ตามช่อง</dd>
+						<dt>ไฟล์ มือถือ / แอป</dt><dd>มือถือช่องละ 48.5%</dd>
+						<dt>กล่องที่เรนเดอร์</dt><dd>สูง <b>300</b> ตายตัว<br>70% ≈ 886 · 30% ≈ 384 · 50% ≈ 635</dd>
+					</dl>
+					<p class="note">สองช่องไม่เท่ากัน ต้องทำไฟล์คนละสัดส่วน</p>
+				</div>
+			</article>
+			<article class="card">
+				<figure class="wf"><div class="wf-row"><div class="wf-col" style="flex:65 1 0"><div class="slot " style="flex:1 1 0;aspect-ratio:1.9;"><span>ใหญ่ 65% ≈ 832</span></div></div><div class="wf-col" style="flex:35 1 0"><div class="slot " style="flex:1 1 0;aspect-ratio:3.8;"><span>เล็ก 35% ≈ 440</span></div><div class="slot " style="flex:1 1 0;aspect-ratio:3.8;"></div></div></div><figcaption>ใหญ่ 65% + เล็ก 35% ซ้อน 2 แถว · ความสูงมาจากรูปใหญ่</figcaption></figure>
+				<div class="body">
+					<header class="card-head">
+						<h3>M3_1B2S / M3_2S1B</h3>
+						<div class="badges"><span class="badge brand">หน้าแบรนด์</span><span class="badge custom">custom page</span></div>
+					</header>
+					<dl>
+						<dt>ไฟล์ เดสก์ท็อป</dt><dd>ตามช่อง</dd>
+						<dt>ไฟล์ มือถือ / แอป</dt><dd>—</dd>
+						<dt>กล่องที่เรนเดอร์</dt><dd>ใหญ่ <b>65%</b> · เล็ก <b>35%</b> ซ้อน 2 แถว<br>ไม่ล็อกความสูงรวม</dd>
+					</dl>
+					<p class="note">ความสูงทั้งบล็อกมาจากสัดส่วนของ<b>รูปใหญ่</b> รูปเล็กต้องสูงครึ่งหนึ่งพอดี</p>
+				</div>
+			</article>
+			<article class="card">
+				<figure class="wf"><div class="wf-row"><div class="slot " style="flex:1 1 0;aspect-ratio:1.35;"><span>256 × 190<br>ไฟล์ 210 × 105</span></div><div class="slot " style="flex:1 1 0;aspect-ratio:1.35;"></div><div class="slot " style="flex:1 1 0;aspect-ratio:1.35;"></div><div class="slot " style="flex:1 1 0;aspect-ratio:1.35;"></div><div class="slot " style="flex:1 1 0;aspect-ratio:1.35;"></div></div><div class="wf-row"><div class="slot " style="flex:1 1 0;aspect-ratio:1.35;"></div><div class="slot " style="flex:1 1 0;aspect-ratio:1.35;"></div><div class="slot " style="flex:1 1 0;aspect-ratio:1.35;"></div><div class="slot " style="flex:1 1 0;aspect-ratio:1.35;"></div><div class="slot " style="flex:1 1 0;aspect-ratio:1.35;"></div></div><figcaption>กริด 5 คอลัมน์ 2 แถว · ช่อง 256 × 190 · กริดสูงรวม 380</figcaption></figure>
+				<div class="body">
+					<header class="card-head">
+						<h3>CATE5</h3>
+						<div class="badges"><span class="badge brand">หน้าแบรนด์</span><span class="badge custom">custom page</span></div>
+					</header>
+					<dl>
+						<dt>ไฟล์ เดสก์ท็อป</dt><dd><b>210 × 105</b></dd>
+						<dt>ไฟล์ มือถือ / แอป</dt><dd><b>120 × 120</b></dd>
+						<dt>กล่องที่เรนเดอร์</dt><dd>ช่อง <b>256 × 190</b><br>กริดสูงรวม 380</dd>
+					</dl>
+					<p class="note">มือถือเป็นจัตุรัส ต้องทำไฟล์แยก</p>
+				</div>
+			</article>
+			<article class="card">
+				<figure class="wf"><div class="wf-row"><div class="slot " style="flex:1 1 0;aspect-ratio:1.93;"><span>308 กว้าง<br>ไฟล์ 285 × 148</span></div><div class="slot " style="flex:1 1 0;aspect-ratio:1.93;"></div><div class="slot " style="flex:1 1 0;aspect-ratio:1.93;"></div><div class="slot " style="flex:1 1 0;aspect-ratio:1.93;"></div></div><figcaption>4 ช่อง กว้างช่องละ 308 บังคับ</figcaption></figure>
+				<div class="body">
+					<header class="card-head">
+						<h3>GROUP4</h3>
+						<div class="badges"><span class="badge brand">หน้าแบรนด์</span><span class="badge custom">custom page</span></div>
+					</header>
+					<dl>
+						<dt>ไฟล์ เดสก์ท็อป</dt><dd><b>285 × 148</b> · 580 × 400</dd>
+						<dt>ไฟล์ มือถือ / แอป</dt><dd><b>120 × 120</b> · 320 × 320</dd>
+						<dt>กล่องที่เรนเดอร์</dt><dd>กว้าง <b>308</b> บังคับ</dd>
+					</dl>
+					<p class="note">มือถือเป็นจัตุรัสเสมอ</p>
+				</div>
+			</article>
+			<article class="card">
+				<figure class="wf"><div class="wf-row"><div class="slot " style="flex:1 1 0;aspect-ratio:1.45;"><span>สูง 200<br>ไฟล์ 290 × 200</span></div><div class="slot " style="flex:1 1 0;aspect-ratio:1.45;"></div><div class="slot " style="flex:1 1 0;aspect-ratio:1.45;"></div><div class="slot " style="flex:1 1 0;aspect-ratio:1.45;"></div><div class="slot " style="flex:1 1 0;aspect-ratio:1.45;"></div></div><figcaption>แถวโลโก้ สูง 200 ตายตัว ความกว้างยืดตามไฟล์</figcaption></figure>
+				<div class="body">
+					<header class="card-head">
+						<h3>F</h3>
+						<div class="badges"><span class="badge brand">หน้าแบรนด์</span><span class="badge custom">custom page</span></div>
+					</header>
+					<dl>
+						<dt>ไฟล์ เดสก์ท็อป</dt><dd><b>290 × 200</b></dd>
+						<dt>ไฟล์ มือถือ / แอป</dt><dd><b>640 × 300</b> · 290 × 200</dd>
+						<dt>กล่องที่เรนเดอร์</dt><dd>สูง <b>200</b> ตายตัว<br>มือถือกล่องสูง 150</dd>
+					</dl>
+					<p class="note">แถวโลโก้ ความกว้างยืดตามสัดส่วนไฟล์</p>
+				</div>
+			</article>
+		</div>
+	</section>
+	<section>
+		<div class="sec-head"><h2>การ์ดและบล็อกพิเศษ <span class="count">7 segment</span></h2></div>
+		<div class="grid">
+			<article class="card">
+				<figure class="wf"><div class="wf-row"><div class="slot " style="flex:1 1 0;aspect-ratio:1.0;"><span>รูป ≈ 202 × 160<br>+ ชื่อสูง 50</span></div><div class="slot " style="flex:1 1 0;aspect-ratio:1.0;"></div><div class="slot " style="flex:1 1 0;aspect-ratio:1.0;"></div><div class="slot " style="flex:1 1 0;aspect-ratio:1.0;"></div><div class="slot " style="flex:1 1 0;aspect-ratio:1.0;"></div><div class="slot " style="flex:1 1 0;aspect-ratio:1.0;"></div></div><figcaption>การ์ดหมวด 6 ใบ · รูปสูง 160 กว้าง ≈ 202</figcaption></figure>
+				<div class="body">
+					<header class="card-head">
+						<h3>FEATURE / CLISTING</h3>
+						<div class="badges"><span class="badge brand">หน้าแบรนด์</span><span class="badge custom">custom page</span></div>
+					</header>
+					<dl>
+						<dt>ไฟล์ เดสก์ท็อป</dt><dd><b>290 × 200</b> · 140 × 120 · 320 × 320</dd>
+						<dt>ไฟล์ มือถือ / แอป</dt><dd><b>600 × 600</b></dd>
+						<dt>กล่องที่เรนเดอร์</dt><dd>รูปสูง <b>160</b> · กว้าง ≈ 202<br>มือถือ (จอ ≤ 600) สูง auto</dd>
+					</dl>
+					<p class="note">ตัว <code>&lt;img&gt;</code> มี <code>max-width: 200px</code> ด้วย</p>
+				</div>
+			</article>
+			<article class="card">
+				<figure class="wf"><div class="wf-row"><div class="slot " style="flex:1 1 0;aspect-ratio:17.7;"><span>แถบหัวข้อ 1274 × 72</span></div></div><div class="wf-row"><div class="slot " style="flex:1 1 0;aspect-ratio:1.33;"><span>800 × 600</span></div><div class="slot " style="flex:1 1 0;aspect-ratio:1.33;"><span>800 × 600</span></div><div class="slot " style="flex:1 1 0;aspect-ratio:1.33;"><span>800 × 600</span></div><div class="slot " style="flex:1 1 0;aspect-ratio:1.33;"><span>800 × 600</span></div></div><figcaption>การ์ดแบรนด์ · ไฟล์ 800 × 600 เหมือน MALL-MAIN-BANNER</figcaption></figure>
+				<div class="body">
+					<header class="card-head">
+						<h3>TOP-BRANDS</h3>
+						<div class="badges"><span class="badge custom">custom page</span></div>
+					</header>
+					<dl>
+						<dt>ไฟล์ เดสก์ท็อป</dt><dd><b>800 × 600</b> <span class='n'>17 ไฟล์</span><br>แถบหัว 1274 × 72</dd>
+						<dt>ไฟล์ มือถือ / แอป</dt><dd><b>800 × 600</b></dd>
+						<dt>กล่องที่เรนเดอร์</dt><dd>ตามการ์ด</dd>
+					</dl>
+					<p class="note">สเปกเดียวกับ MALL-MAIN-BANNER</p>
+				</div>
+			</article>
+			<article class="card">
+				<figure class="wf"><div class="wf-row"><div class="slot " style="flex:1 1 0;aspect-ratio:0.93;"><span>250 × 270</span></div><div class="slot " style="flex:1 1 0;aspect-ratio:0.93;"></div><div class="slot " style="flex:1 1 0;aspect-ratio:0.93;"></div><div class="slot " style="flex:1 1 0;aspect-ratio:0.93;"></div><div class="slot " style="flex:1 1 0;aspect-ratio:0.93;"></div></div><figcaption>การ์ดแนวตั้ง 250 × 270</figcaption></figure>
+				<div class="body">
+					<header class="card-head">
+						<h3>TOP-BRANDS-EXPO</h3>
+						<div class="badges"><span class="badge custom">custom page</span></div>
+					</header>
+					<dl>
+						<dt>ไฟล์ เดสก์ท็อป</dt><dd><b>250 × 270</b> <span class='n'>16 ไฟล์</span></dd>
+						<dt>ไฟล์ มือถือ / แอป</dt><dd><b>250 × 270</b></dd>
+						<dt>กล่องที่เรนเดอร์</dt><dd>ตามการ์ด</dd>
+					</dl>
+					<p class="note">การ์ดแนวตั้งเล็กน้อย (0.93:1)</p>
+				</div>
+			</article>
+			<article class="card">
+				<figure class="wf"><div class="wf-row"><div class="wf-col" style="flex:240 1 0"><div class="slot " style="flex:1 1 0;aspect-ratio:0.4;"><span>แบนเนอร์<br>240 × 600</span></div></div><div class="wf-col" style="flex:1000 1 0"><div class="wf-row"><div class="slot " style="flex:1 1 0;aspect-ratio:0.41;"><span>≈ 244 × 600<br>ไฟล์ 236 × 280</span></div><div class="slot " style="flex:1 1 0;aspect-ratio:0.41;"></div><div class="slot " style="flex:1 1 0;aspect-ratio:0.41;"></div><div class="slot " style="flex:1 1 0;aspect-ratio:0.41;"></div></div></div></div><figcaption>แบนเนอร์ซ้าย 240 × 600 + สไลด์ 4 ใบ ใบละ ≈ 244 × 600 · section สูง 600</figcaption></figure>
+				<div class="body">
+					<header class="card-head">
+						<h3>MKP-BRANDSALE</h3>
+						<div class="badges"><span class="badge custom">custom page</span></div>
+					</header>
+					<dl>
+						<dt>ไฟล์ เดสก์ท็อป</dt><dd><b>236 × 280</b> <span class='n'>18 ไฟล์</span></dd>
+						<dt>ไฟล์ มือถือ / แอป</dt><dd><b>266 × 438</b></dd>
+						<dt>กล่องที่เรนเดอร์</dt><dd>section สูง <b>600</b><br>แบนเนอร์ซ้าย <b>240 × 600</b> · สไลด์ ≈ <b>244 × 600</b></dd>
+					</dl>
+					<p class="note"><span class='flag watch'>ไฟล์เล็กกว่ากล่อง</span> กล่องสูง 600 แต่ไฟล์สูงแค่ 280 ถูกดึงยืด ควรอัป 244 × 600</p>
+				</div>
+			</article>
+			<article class="card">
+				<figure class="wf"><div class="wf-row"><div class="slot " style="flex:1 1 0;aspect-ratio:0.85;"><span>290 × 340</span></div><div class="slot " style="flex:1 1 0;aspect-ratio:0.85;"><span>290 × 340</span></div><div class="slot " style="flex:1 1 0;aspect-ratio:0.85;"><span>290 × 340</span></div><div class="slot " style="flex:1 1 0;aspect-ratio:0.85;"><span>290 × 340</span></div></div><figcaption>การ์ด 290 × 340</figcaption></figure>
+				<div class="body">
+					<header class="card-head">
+						<h3>TAB</h3>
+						<div class="badges"><span class="badge custom">custom page</span></div>
+					</header>
+					<dl>
+						<dt>ไฟล์ เดสก์ท็อป</dt><dd><b>290 × 340</b></dd>
+						<dt>ไฟล์ มือถือ / แอป</dt><dd><b>290 × 340</b></dd>
+						<dt>กล่องที่เรนเดอร์</dt><dd>ตามการ์ด</dd>
+					</dl>
+					<p class="note">มีเฉพาะ custom page</p>
+				</div>
+			</article>
+			<article class="card">
+				<figure class="wf"><div class="wf-row"><div class="wf-col" style="flex:725 1 0"><div class="slot " style="flex:1 1 0;aspect-ratio:1.86;"><span>▶ วิดีโอ 725 × 390</span></div></div><div class="wf-col" style="flex:470 1 0"><div class="wf-row"><div class="slot " style="flex:1 1 0;aspect-ratio:1.17;"><span>230 × 196</span></div><div class="slot " style="flex:1 1 0;aspect-ratio:1.17;"></div></div><div class="wf-row"><div class="slot " style="flex:1 1 0;aspect-ratio:1.17;"></div><div class="slot " style="flex:1 1 0;aspect-ratio:1.17;"></div></div></div></div><figcaption>วิดีโอ 725 × 390 + ธัมบ์ 4 ใบ กริด 2 × 2 ใบละ 230 × 196</figcaption></figure>
+				<div class="body">
+					<header class="card-head">
+						<h3>V2</h3>
+						<div class="badges"><span class="badge brand">หน้าแบรนด์</span><span class="badge custom">custom page</span></div>
+					</header>
+					<dl>
+						<dt>ไฟล์ เดสก์ท็อป</dt><dd>ธัมบ์ <b>587 × 400</b></dd>
+						<dt>ไฟล์ มือถือ / แอป</dt><dd><b>320 × 160</b></dd>
+						<dt>กล่องที่เรนเดอร์</dt><dd>วิดีโอ <b>725 × 390</b><br>ธัมบ์ <b>230 × 196</b> (กริด 2 × 2)</dd>
+					</dl>
+					<p class="note">บล็อกสูงรวม 390</p>
+				</div>
+			</article>
+			<article class="card">
+				<figure class="wf"><div class="wf-row"><div class="slot " style="flex:1 1 0;aspect-ratio:3.08;"><span>▶ V1 เต็มกว้าง · V3 กว้าง 1200 · Y 1200 × 390</span></div></div><figcaption>วิดีโอเต็มกว้าง (V1) หรือ iframe 1200 × 390 (Y)</figcaption></figure>
+				<div class="body">
+					<header class="card-head">
+						<h3>V1 / V3 / Y / BRAND</h3>
+						<div class="badges"><span class="badge brand">หน้าแบรนด์</span><span class="badge custom">custom page</span></div>
+					</header>
+					<dl>
+						<dt>ไฟล์ เดสก์ท็อป</dt><dd>ไฟล์ <code>.mp4</code> / iframe</dd>
+						<dt>ไฟล์ มือถือ / แอป</dt><dd><code>.mp4</code></dd>
+						<dt>กล่องที่เรนเดอร์</dt><dd>V1 เต็มกว้าง · V3 กว้าง 1200<br>Y iframe <b>1200 × 390</b></dd>
+					</dl>
+					<p class="note">เป็นวิดีโอ ไม่ใช่รูปนิ่ง ชื่อไฟล์จริงระบุ <code>640x320px</code> และ <code>16X9</code></p>
+				</div>
+			</article>
+		</div>
+	</section>
+	<section>
+		<div class="sec-head"><h2>การ์ดสินค้า <span class="count">ใช้ร่วมทุก segment ที่มีสินค้า</span></h2></div>
+		<div class="scroller">
+			<table>
+				<thead><tr><th>การ์ด</th><th>ใช้ใน segment</th><th>กล่องรูป เดสก์ท็อป</th><th>กล่องรูป มือถือ</th><th>ขนาดการ์ดรวม</th></tr></thead>
+				<tbody>
+					<tr><td>size-s</td><td>MALL-CAMPAIGN, MALL-FLASHSALE</td><td><b>210 × 210</b></td><td><b>150 × 150</b></td><td><b>230 × 376</b> · มือถือสูง 295</td></tr>
+					<tr><td>size-m</td><td>MALL-TAB-SLIDE, P</td><td><b>210 × 210</b> · ในหน้าแบรนด์สูง 165</td><td><b>150 × 150</b></td><td><b>230 × 516</b> · หน้าแบรนด์ 220 × 492</td></tr>
+					<tr><td>size-l</td><td>MALL-TAB</td><td><b>224 × 224</b></td><td><b>170 × 170</b></td><td><b>244 × 615</b> · มือถือ 184 × 505</td></tr>
+				</tbody>
+			</table>
+		</div>
+		<p class="note" style="border:0;padding:0;">รูปสินค้าไม่ได้มาจาก EMKTSPOT แต่มาจากระบบสินค้า วางเป็น <code>background-image</code> ของกล่องขนาดคงที่ (<code>background-size: contain</code>)</p>
+	</section>
+
+	<section>
+		<div class="sec-head"><h2>ฝั่งแอป <span class="count">พารามิเตอร์แทนพิกเซล</span></h2></div>
+		<div class="scroller">
+			<table>
+				<thead><tr><th>LAYOUTTYPE</th><th>พารามิเตอร์คุมขนาด</th><th>คอลัมน์ใน DB</th><th>ค่า default</th><th>หมายเหตุ</th></tr></thead>
+				<tbody>
+					<tr><td>LARGEHERO<br>FEATCATEGORIES<br>KEYOFFERING</td><td><code>aspectratio</code> · <code>aspectratioTL</code></td><td><code>FIELD2</code> / <code>FIELD3</code></td><td><b>1.7778</b> (16:9)<br>แท็บเล็ตแนวนอน <b>6.4</b></td><td><span class="flag watch">ไม่ตรงกัน</span> รูป 640 × 320 (2:1) ที่ใช้อยู่ไม่ตรง 16:9 แอปจะครอบหรือเว้นขอบ</td></tr>
+					<tr><td>BANNER<br>BANNERLIST<br>BANNERCOLUMN<br>GROUPBANNER2</td><td><code>aspectratio</code></td><td><code>FIELD7</code></td><td><b>1.2</b> (6:5)</td><td>ตั้งรายตัวได้ เช่น 0.5 (แนวตั้ง) หรือ 16.7 (แถบบาง)</td></tr>
+					<tr><td>TOPBRAND</td><td>คอลัมน์ × แถว · <code>itemHeight</code> · <code>itemSpacing</code></td><td><code>FIELD5</code> · <code>FIELD6</code> · <code>FIELD9</code></td><td><b>5×1 · 6×1 · 8×1</b><br>มือถือ / แท็บเล็ต / แนวนอน</td><td>กว้างต่อช่อง = (กว้างจอ − ระยะห่าง) ÷ จำนวนคอลัมน์</td></tr>
+					<tr><td>VIDEO</td><td><code>imageOverlayWidth</code> · <code>aspectRatio</code></td><td><code>FIELD2</code> / <code>FIELD3</code> คั่นด้วย <code>|</code></td><td>ไม่มี</td><td>ต้องกรอกเอง ไม่งั้นแอปใช้ค่าของตัวเอง</td></tr>
+					<tr><td>LINE · HTML</td><td><code>itemHeight</code> · <code>minHeight</code>/<code>maxHeight</code></td><td><code>FIELD5</code></td><td>ไม่มี</td><td>—</td></tr>
+					<tr><td>TABWIDGETMALL<br>RECOMMENDATIONMALL</td><td>ความสูงแถบท้าย</td><td>ฮาร์ดโค้ด</td><td><b>50.0</b> · ฟอนต์ 14.0</td><td>แก้จาก CMS ไม่ได้</td></tr>
+					<tr><td>SELLERCARDLISTMALL<br>FAVORITESELLERS<br>FLASHSALE · CAMPAIGN<br>THEMATIC</td><td>ไม่มีพารามิเตอร์ขนาด</td><td>—</td><td>แอปกำหนดเอง</td><td>ต้องแก้ที่ฝั่งแอปถ้าจะเปลี่ยนขนาด</td></tr>
+				</tbody>
+			</table>
+		</div>
+		<div class="callout">
+			<h3>จุดที่ต้องระวังของแอป</h3>
+			<ul>
+				<li>แอปส่ง header <code>screenWidth</code> มา แล้วโค้ด<b>ตัด layout ทิ้งที่ 599px</b> — แท็บเล็ตจอแคบกว่า 599 และมือถือจอกว้างกว่า 599 จะไม่เห็น layout ที่ผูกกับชนิดเครื่องนั้น</li>
+				<li>แอปใช้รูปคอลัมน์เดียวกับเว็บมือถือ เปลี่ยนรูปมือถือแล้วแอปเปลี่ยนตามทันที <b>ไม่ต้องอัปสองที่</b></li>
+				<li>ฐานข้อมูล UAT แทบไม่มีแถว layout ของแอปเหลือแล้ว ค่า default ข้างบนจึงอ่านจากโค้ดโดยตรง</li>
+			</ul>
+		</div>
+	</section>
+
+	<section>
+		<div class="sec-head"><h2>ข้อสังเกตจากข้อมูลจริง</h2></div>
+		<div class="callout">
+			<h3>สิ่งที่ควรแก้</h3>
+			<ul>
+				<li><b>ทั้งโปรเจกต์ไม่มี <code>aspect-ratio</code> สักบรรทัดเดียว</b> และมี <code>object-fit</code> แค่ 5 จุด ไม่มีจุดไหนอยู่บนรูปแบนเนอร์ — สัดส่วนแบนเนอร์ขึ้นกับไฟล์ที่อัปล้วน ๆ นี่คือเหตุผลที่สเปกไฟล์สำคัญมาก</li>
+				<li><b>MALL-3BANNER ไม่มี CSS คุมขนาด</b> ควรใส่ <code>aspect-ratio: 4/3</code> ที่ <code>.item-brand img</code></li>
+				<li><b>โลโก้แบรนด์บนมือถือถูกยืด</b> — <code>.shop-brand-list img</code> เป็น <code>contain</code> บนเดสก์ท็อป แต่ <code>fill</code> บนมือถือ</li>
+				<li><b>Swiper ของ H · L · V3 · SCROLL และ S_1–S_8 ไม่ถูก init บนหน้าแบรนด์/custom</b> สไลด์เลยเรียงซ้อนกันเต็มกว้าง ไม่เลื่อน</li>
+				<li><b>MKP-BRANDSALE อัปไฟล์เล็กกว่ากล่อง</b> กล่องสูง 600 แต่ไฟล์สูง 280 ถูกดึงยืด</li>
+				<li><b>ไฟล์ยักษ์ใน S_1</b> พบ 8000 × 2617 และ 5334 × 625 ทั้งที่กล่องกว้างแค่ 1280</li>
+				<li><b>MALL-KEYOFFERING กำหนดขนาดผ่าน inline style จาก <code>FIELD1</code> โดยไม่ escape</b> เป็นทั้งกลไกกำหนดขนาดและช่องโหว่ HTML injection</li>
+				<li><b>หน้าแบรนด์ไม่มีเวอร์ชันมือถือของธีม mkp</b> มือถือตกไปหน้าเก่า <code>mbrand.jsp</code> ที่ปล่อยทุกกล่องเป็น <code>width:100%; height:auto</code></li>
+			</ul>
+		</div>
+		<div class="callout">
+			<h3>ตัวเลขนี้ได้มาอย่างไร</h3>
+			<ul>
+				<li>ดึง path รูปทั้งหมดจาก <code>emktspot_content</code> (เฉพาะ <code>status = '1'</code>) แยกตาม <code>page</code> และ <code>segment</code></li>
+				<li>อ่านขนาดจากไฟล์จริงบน CDN โดยดึงมาแค่ 256KB แรกของแต่ละไฟล์ <b>ไม่ได้อ่านจากชื่อไฟล์</b></li>
+				<li>หน้าแรกวัดครบทุกไฟล์ (266) หน้าแบรนด์และ custom page สุ่มไฟล์ล่าสุด 18 ไฟล์ต่อ segment ต่อชนิดเครื่อง</li>
+				<li>ขนาดกล่องอ่านจาก <code>page-layout.css</code>, <code>mpage-layout.css</code>, <code>homepromall.css</code>, <code>m-homepromall.css</code>, <code>new-product-card.css</code>, <code>mkp/style-common.css</code> และค่า <code>slidesPerView</code> ของ swiper</li>
+			</ul>
+		</div>
+	</section>
+
+	<footer>
+		<div>สร้างจากข้อมูล <code>prd_thaimarket</code> วันที่ 1 กันยายน 2569 — ตัวเลขฝั่งไฟล์เปลี่ยนเมื่อทีมคอนเทนต์อัปรูปชุดใหม่ ตัวเลขกล่องเปลี่ยนเมื่อแก้ CSS</div>
+		<div>รูปตัวอย่างถูกย่อและฝังไว้ในหน้านี้ ไม่ได้เรียกจาก CDN ตอนเปิดหน้า</div>
+	</footer>
+</div>
+
+
+</body>
+</html>
